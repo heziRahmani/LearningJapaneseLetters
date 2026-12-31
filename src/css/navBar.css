@@ -13,7 +13,12 @@
   font-weight: 700;
 }
 
-#designSwitch {
+#displayOptions {
+  display: flex;
+  gap: 8px;
+}
+
+#displayOptions button {
   min-height: 44px;
   color: var(--ink-soft);
   font-size: 0.9375rem;

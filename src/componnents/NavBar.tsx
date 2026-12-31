@@ -5,9 +5,16 @@ import { useKana } from "../hooks/useKana";
 interface NavBarProps {
   design: "notebook" | "modern";
   onDesignChange: (design: "notebook" | "modern") => void;
+  theme: "light" | "dark";
+  onThemeChange: (theme: "light" | "dark") => void;
 }
 
-export function NavBar({ design, onDesignChange }: NavBarProps) {
+export function NavBar({
+  design,
+  onDesignChange,
+  theme,
+  onThemeChange,
+}: NavBarProps) {
   const { selectedScript, setSelectedScript } = useKana();
   const otherDesign = design === "modern" ? "notebook" : "modern";
 
@@ -30,12 +37,20 @@ export function NavBar({ design, onDesignChange }: NavBarProps) {
           <span lang='ja'>ア</span> Katakana
         </Button>
       </Box>
-      <Button
-        variant='text'
-        id='designSwitch'
-        onClick={() => onDesignChange(otherDesign)}>
-        Switch to {otherDesign} design
-      </Button>
+      <Box id='displayOptions'>
+        <Button
+          variant='text'
+          id='designSwitch'
+          onClick={() => onDesignChange(otherDesign)}>
+          {otherDesign === "modern" ? "Modern design" : "Notebook design"}
+        </Button>
+        <Button
+          variant='text'
+          id='themeSwitch'
+          onClick={() => onThemeChange(theme === "dark" ? "light" : "dark")}>
+          {theme === "dark" ? "Light mode" : "Dark mode"}
+        </Button>
+      </Box>
     </Container>
   );
 }
