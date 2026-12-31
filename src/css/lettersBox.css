@@ -1,0 +1,66 @@
+#lettersBox {
+  display: grid;
+  gap: 40px;
+}
+
+#lettersBox h2 {
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Notebook squares: neighbours share one line */
+.lettersGrid {
+  display: grid;
+  padding: 0 1px 1px 0;
+}
+
+.letterCell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 84px;
+  margin: 0 -1px -1px 0;
+  padding: 8px 4px;
+  border: 1px solid var(--grid);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.letterKana {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.letterRomaji {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.letterCell:hover .letterKana {
+  color: var(--accent);
+}
+
+.letterCell[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.letterCell[aria-pressed="true"] span {
+  color: var(--paper);
+}
+
+@media (max-width: 860px) {
+  .letterCell {
+    min-height: 68px;
+    scroll-margin-top: 170px;
+  }
+
+  .letterKana {
+    font-size: 1.625rem;
+  }
+}
