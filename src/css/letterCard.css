@@ -1,0 +1,104 @@
+#letterCard {
+  display: grid;
+  gap: 20px;
+}
+
+/* Practice-paper square with dashed centre guides */
+.writingSquare {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  container-type: inline-size;
+  border: 3px solid var(--accent);
+  background:
+    repeating-linear-gradient(var(--grid) 0 8px, transparent 8px 16px) center /
+      1px 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--grid) 0 8px, transparent 8px 16px)
+      center / 100% 1px no-repeat,
+    var(--paper);
+}
+
+.writingSquare span {
+  font-size: 76cqw;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.writingSquare.isPair span {
+  font-size: 46cqw;
+}
+
+.letterDetails {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.letterSound {
+  color: var(--accent);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.letterOther {
+  color: var(--ink-soft);
+}
+
+.letterOther span {
+  color: var(--ink);
+  font-size: 1.75rem;
+  white-space: nowrap;
+}
+
+.letterSteps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#letterCard .letterSteps button {
+  min-height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 24px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#letterCard .letterSteps button:disabled {
+  color: var(--grid);
+}
+
+@media (max-width: 860px) {
+  #letterCard {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 8px 16px;
+  }
+
+  .writingSquare {
+    grid-row: span 2;
+  }
+
+  .letterDetails {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .letterSound {
+    font-size: 2.25rem;
+  }
+
+  .letterOther span {
+    font-size: 1.25rem;
+  }
+
+  .letterSteps {
+    align-self: end;
+    gap: 8px;
+  }
+}

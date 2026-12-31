@@ -1,0 +1,45 @@
+/* Dark colors for both designs. Only colors change here, never layout. */
+
+/* Notebook in the dark: a classroom board with chalk letters */
+#siteContainer[data-design="notebook"][data-theme="dark"] {
+  --page: #17352c;
+  --paper: #1f4438;
+  --ink: #f1f6ee;
+  --ink-soft: #b4cbbf;
+  --grid: #568371;
+  --beni: #ff9db8;
+  --ai: #a3c4ff;
+
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* Modern in the dark: night blue, the colored panel stays bright */
+#siteContainer[data-design="modern"][data-theme="dark"] {
+  --page: #14162b;
+  --ink: #f2f3ff;
+  --ink-soft: #a9aecf;
+  --ai: #4552ea;
+}
+
+#siteContainer[data-design="modern"][data-theme="dark"] .letterCell:hover {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+#siteContainer[data-design="modern"][data-theme="dark"] .letterCell:hover .letterKana {
+  color: var(--ink);
+}
+
+#siteContainer[data-design="modern"][data-theme="dark"] .letterCell[aria-pressed="true"] span {
+  color: var(--paper);
+}
+
+/* Page edges and scrollbar */
+html:has(#siteContainer[data-theme="dark"]) {
+  background: #17352c;
+  color-scheme: dark;
+}
+
+html:has(#siteContainer[data-design="modern"][data-theme="dark"]) {
+  background: #14162b;
+}

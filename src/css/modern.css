@@ -1,0 +1,170 @@
+/* Modern design. Everything is scoped to data-design="modern",
+   so the notebook design in the other CSS files stays untouched. */
+#siteContainer[data-design="modern"] {
+  --page: #ffffff;
+  --ink: #14183a;
+  --ink-soft: #5a5f80;
+  --beni: #d01c56;
+  --ai: #2f3cd9;
+  --font-ui: "Zen Kaku Gothic New", "Segoe UI", sans-serif;
+  --font-kana: "Zen Kaku Gothic New", "Yu Gothic", sans-serif;
+  --panel: 44vw;
+
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+#siteContainer[data-design="modern"] #navBarContainer,
+#siteContainer[data-design="modern"] #kanaLetters {
+  width: calc(100% - var(--panel));
+  max-width: none;
+  margin: 0;
+  padding-inline: 40px;
+}
+
+#siteContainer[data-design="modern"] #navBarContainer h1 {
+  width: 100%;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+#siteContainer[data-design="modern"] #navBarOptions button {
+  border-radius: 10px;
+}
+
+/* Chart: letters sit straight on the page, without lines */
+#siteContainer[data-design="modern"] #kanaLetters {
+  display: block;
+  padding-top: 24px;
+}
+
+#siteContainer[data-design="modern"] .lettersGrid {
+  gap: 4px;
+  padding: 0;
+}
+
+#siteContainer[data-design="modern"] #lettersBox h2 {
+  font-size: 1.375rem;
+  font-weight: 900;
+}
+
+#siteContainer[data-design="modern"] .letterCell {
+  margin: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+}
+
+#siteContainer[data-design="modern"] .letterCell:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+#siteContainer[data-design="modern"] .letterCell[aria-pressed="true"] {
+  background: var(--accent);
+}
+
+#siteContainer[data-design="modern"] .letterKana {
+  font-weight: 700;
+}
+
+/* The chosen letter owns a full-height panel */
+#siteContainer[data-design="modern"] #rightBox {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 2;
+  box-sizing: border-box;
+  width: var(--panel);
+  margin: 0;
+  padding: 40px;
+  overflow-y: auto;
+  background: var(--accent);
+  color: var(--paper);
+  transition: background-color 0.3s;
+}
+
+#siteContainer[data-design="modern"] #letterCard {
+  min-height: 100%;
+  grid-template-rows: 1fr auto auto;
+}
+
+#siteContainer[data-design="modern"] .writingSquare {
+  place-self: center;
+  width: min(100%, 100svh - 270px);
+  border: 0;
+  background: none;
+}
+
+#siteContainer[data-design="modern"] .writingSquare span {
+  font-size: 92cqw;
+  font-weight: 700;
+}
+
+#siteContainer[data-design="modern"] .writingSquare.isPair span {
+  font-size: 52cqw;
+}
+
+#siteContainer[data-design="modern"] .letterSound {
+  font-size: 5rem;
+  font-weight: 900;
+}
+
+#siteContainer[data-design="modern"] :is(.letterSound, .letterOther, .letterOther span) {
+  color: inherit;
+}
+
+#siteContainer[data-design="modern"] #letterCard .letterSteps button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--accent);
+}
+
+#siteContainer[data-design="modern"] #letterCard .letterSteps button:disabled {
+  opacity: 0.5;
+}
+
+#siteContainer[data-design="modern"] #rightBox button:focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (max-width: 860px) {
+  #siteContainer[data-design="modern"] #navBarContainer,
+  #siteContainer[data-design="modern"] #kanaLetters {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  #siteContainer[data-design="modern"] #kanaLetters {
+    display: grid;
+    padding-top: 0;
+  }
+
+  #siteContainer[data-design="modern"] #rightBox {
+    position: sticky;
+    inset: 0 auto auto;
+    width: auto;
+    margin: 0 -16px;
+    padding: 16px;
+  }
+
+  #siteContainer[data-design="modern"] #letterCard {
+    grid-template-rows: none;
+  }
+
+  #siteContainer[data-design="modern"] .writingSquare {
+    width: 100%;
+  }
+
+  #siteContainer[data-design="modern"] .letterSound {
+    font-size: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #siteContainer[data-design="modern"] #rightBox {
+    transition: none;
+  }
+}
